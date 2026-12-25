@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#041b2d">
+  <meta name="description" content="雪夜邮局开门了。拆开一封小狐狸的来信，或写一张属于你的圣诞贺卡。">
+  <title>雪夜邮局 · 圣诞快乐</title>
+  <link rel="icon" href="assets/stamp.svg" type="image/svg+xml">
+  <link rel="preload" as="font" type="font/woff2" href="assets/script.woff2" crossorigin>
+  <link rel="stylesheet" href="winter.css">
+  <script defer src="post.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="music-note" viewBox="0 0 24 24"><path d="M9 17V6l11-2v11M9 9l11-2"/><ellipse cx="6" cy="18" rx="3" ry="2.4" transform="rotate(-22 6 18)" fill="currentColor"/><ellipse cx="17" cy="16" rx="3" ry="2.4" transform="rotate(-22 17 16)" fill="currentColor"/></symbol>
+    <symbol id="flake" viewBox="0 0 24 24"><g id="crystal"><path d="M12 1.5v21m-3-19 3 2.8 3-2.8M9 20.5l3-2.8 3 2.8"/></g><use href="#crystal" transform="rotate(60 12 12)"/><use href="#crystal" transform="rotate(120 12 12)"/></symbol>
+    <symbol id="letter" viewBox="0 0 24 24"><rect x="2" y="4.6" width="20" height="14.8" rx="2.2"/><path d="m2.7 6.4 7.8 6.1q1.5 1.1 3 0l7.8-6.1M3 18l6-6.4m12 6.4-6-6.4"/></symbol>
+    <symbol id="pen" viewBox="0 0 24 24"><path d="M4.5 15.5 16.7 3.3a2.3 2.3 0 0 1 3.3 0l.7.7a2.3 2.3 0 0 1 0 3.3L8.5 19.5l-5.3 1.3ZM15 5l4 4M4.5 15.5l4 4M13 21h8"/></symbol>
+    <symbol id="times" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="spark" viewBox="0 0 32 40"><path stroke="none" fill="currentColor" d="M16 0c1.4 15 3.2 18.1 16 20-12.8 1.9-14.6 5-16 20-1.4-15-3.2-18.1-16-20C12.8 18.1 14.6 15 16 0Z"/></symbol>
+    <symbol id="picture" viewBox="0 0 24 24"><rect x="2.8" y="3.2" width="18.4" height="17.6" rx="2.4"/><circle cx="8.3" cy="8.7" r="1.6"/><path d="m3 17 4.6-4 3.1 2.7 5-5 5.3 5.5"/></symbol>
+  </svg>
+  <main class="night" id="night">
+    <div class="scene" id="scene">
+      <picture>
+        <source media="(max-aspect-ratio: 1/1)" srcset="assets/portrait.webp">
+        <img src="assets/landscape.webp" fetchpriority="high" alt="积雪的小镇亮起了灯。小狐狸坐在挂满彩球的圣诞树下，望着树顶的星星，旁边有一只红邮筒。">
+      </picture>
+      <div id="bulbs" aria-hidden="true"></div>
+      <button type="button" id="tree" class="hotspot" aria-label="点亮圣诞树，许个愿" title="点亮圣诞树，许个愿"><span class="star-light"></span></button>
+      <button type="button" id="mailbox" class="hotspot" aria-label="打开红邮筒里的来信" title="打开红邮筒里的来信"></button>
+      <button type="button" id="fox" class="hotspot" aria-label="听小狐狸说句话" title="听小狐狸说句话"></button>
+    </div>
+    <canvas id="flakes" aria-hidden="true"></canvas>
+    <header>
+      <div class="brand">
+        <svg class="stamp" viewBox="0 0 58 50" aria-hidden="true">
+          <g transform="rotate(-10 20 25)" stroke-width="1.55">
+            <path d="M4 5h3q2 3.5 4 0h3q2 3.5 4 0h3q2 3.5 4 0h3q2 3.5 4 0h3v4q-3.5 2 0 4v4q-3.5 2 0 4v4q-3.5 2 0 4v4q-3.5 2 0 4v5h-3q-2-3.5-4 0h-3q-2-3.5-4 0h-3q-2-3.5-4 0h-3q-2-3.5-4 0H4v-5q3.5-2 0-4v-4q3.5-2 0-4v-4q3.5-2 0-4v-4q3.5-2 0-4Z"/>
+            <path d="M19.5 15.6 14 23h2.8l-4.6 5h3.1l-4.5 5h17.4l-4.5-5h3.1l-4.6-5H25Z" fill="currentColor" stroke="none"/>
+            <path d="M19.5 32v3"/><use href="#spark" width="6" height="7.5" x="16.5" y="9"/>
+          </g>
+          <path d="M31 21c12 3 14-7 25-4m-25 9c12 3 14-7 25-4m-25 9c12 3 14-7 25-4" stroke-width="1.5"/>
+        </svg>
+        <span>雪夜邮局</span>
+      </div>
+      <div class="controls">
+        <button type="button" id="music" class="control" aria-label="播放音乐" title="播放音乐" aria-pressed="false">
+          <svg aria-hidden="true"><use href="#music-note"/></svg>
+        </button>
+        <button type="button" id="snow" class="control" aria-label="暂停飘雪" title="暂停飘雪" aria-pressed="true">
+          <svg aria-hidden="true"><use href="#flake"/></svg>
+        </button>
+      </div>
+    </header>
+    <section class="greeting" aria-label="圣诞祝福">
+      <div class="date" lang="en"><i></i><span>December 25</span><i></i></div>
+      <div class="title">
+        <h1 lang="en"><span>Merry</span> <span>Christmas</span></h1>
+        <svg class="glint g1" aria-hidden="true"><use href="#spark"/></svg>
+        <svg class="glint g2" aria-hidden="true"><use href="#spark"/></svg>
+        <svg class="glint g3" aria-hidden="true"><use href="#spark"/></svg>
+        <svg class="glint g4" aria-hidden="true"><use href="#spark"/></svg>
+      </div>
+      <p class="wish">愿你今夜有暖灯，身边有爱的人。</p>
+      <div class="actions">
+        <button class="pill red" type="button" id="read"><svg aria-hidden="true"><use href="#letter"/></svg>拆开来信</button>
+        <button class="pill glass" type="button" id="write"><svg aria-hidden="true"><use href="#pen"/></svg>写张贺卡</button>
+      </div>
+    </section>
+    <canvas id="magic" aria-hidden="true"></canvas>
+    <div class="toast" id="notice" role="status"></div>
+  </main>
+  <dialog id="post" aria-labelledby="paper-title">
+    <div class="paper">
+      <button type="button" class="close" aria-label="关闭" id="close"><svg aria-hidden="true"><use href="#times"/></svg></button>
+      <div class="paper-top" aria-hidden="true"><span></span><svg><use href="#flake"/></svg><span></span></div>
+      <h2 id="paper-title">一封雪夜来信</h2>
+      <article id="message">
+        <p>亲爱的你，</p>
+        <p>我在桥头等了好久，终于等到第一片雪落在鼻尖。它化得太快，没能装进信封里寄给你。</p>
+        <p>于是我跑遍小镇，借来每家窗前的一点灯光，挂在了这棵树上。最高的那颗星，是特意为你留的。</p>
+        <p>圣诞快乐！今晚睡前，记得去点一下那颗星星，许个只给自己的愿望。</p>
+        <div class="sign">
+          <svg class="postmark" viewBox="0 0 100 100" aria-hidden="true">
+            <circle cx="50" cy="50" r="48"/><circle cx="50" cy="50" r="43.5" stroke-dasharray="1.5 3"/>
+            <path d="M11.5 37h77m-77 26h77"/>
+            <path id="arc" d="M13.5 54a36.5 36.5 0 0 1 73 0" stroke="none"/>
+            <text font-size="11" letter-spacing="1.6"><textPath href="#arc" startOffset="50%">SNOW POST</textPath></text>
+            <text x="50" y="57" font-size="23" letter-spacing="2" textLength="66" lengthAdjust="spacingAndGlyphs">12.25</text>
+            <use href="#flake" x="40" y="67" width="20" height="20" stroke-width="1.5"/>
+            <use href="#spark" x="25" y="69" width="7" height="9"/><use href="#spark" x="68" y="69" width="7" height="9"/>
+          </svg>
+          <p>在树下等你的小狐狸</p>
+        </div>
+        <button type="button" id="make" class="pill red"><svg aria-hidden="true"><use href="#pen"/></svg>我也写一张</button>
+      </article>
+      <form id="compose" hidden>
+        <label for="to">写给</label>
+        <input type="text" id="to" placeholder="收卡人的名字" maxlength="16" autocomplete="off">
+        <div class="line"><label for="greet">祝福语</label><button type="button" id="another"><svg aria-hidden="true"><use href="#spark"/></svg>换一句</button></div>
+        <textarea id="greet" rows="3" maxlength="80" required>圣诞快乐！愿你从这个冬天开始，想见的人都能见到，想做的事都有回音。</textarea>
+        <div class="count"><output id="length" for="greet"></output> / 80</div>
+        <label for="from">落款</label>
+        <input type="text" id="from" placeholder="你的名字" maxlength="16" autocomplete="off">
+        <button class="pill red" type="submit" id="preview"><svg aria-hidden="true"><use href="#picture"/></svg>预览贺卡</button>
+        <p class="info">只在你的设备上制作，保存后可以发给朋友。</p>
+      </form>
+      <section id="ready" hidden>
+        <img id="card" alt="你的圣诞贺卡预览">
+        <div class="actions">
+          <button id="edit" type="button" class="pill ink">继续编辑</button>
+          <a class="pill red" id="save" download="圣诞贺卡.png" href="#"><svg aria-hidden="true"><use href="#picture"/></svg>保存图片</a>
+        </div>
+        <p class="info" id="save-hint" role="status">手机上也可以长按贺卡保存。</p>
+      </section>
+      <p id="problem" role="alert" hidden></p>
+    </div>
+  </dialog>
+  <audio id="tune" src="assets/snowlight.mp3" loop preload="none"></audio>
+</body>
+</html>
